@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<head></head>
+<body>
+    <h1>Welcome to pattern logic</h1>
+</body>
+<script type="text/javascript">
+    const pyramid = (n) => {
+        for(let i = 1; i <= n; i++ ) {
+            let result = ""; 
+            for(let j = 1; j <= n + i - 1; j++) {
+                if(j <= n - i) {
+                    result += " "
+                } else {
+                    result += "*"
+                }
+            }
+            console.log(result);
+        }
+    }
+    pyramid(5);
+</script>
+<script src="find-max-char.js"></script>
+</html>

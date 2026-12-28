@@ -129,3 +129,46 @@ console.log(add())
 console.log(arr.myMap((n) => n * 2))
 console.log(arr.myFilter((n) => n > 2))
 console.log(arr.myReduce((a, b) => a + b))
+const newToSum = (numbers, target) => {
+    const seen = new Map();
+    for(let i = 0; i < numbers.length; i++) {
+        const complement = target - numbers[i];
+        if(seen.has(complement)) {
+            return [seen.get(complement), i]
+        }
+        seen.set(numbers[i], i)
+    }
+    return []
+}
+console.log(newToSum([2, 7, 10, 4, 3, 11, 15], 7)); // complexity O(n)
+const removeDuplicates = (numbers) => {
+  let index = 0;
+  const seen = { [numbers[0]]: true };
+  for (let i = 1; i < numbers.length; i++) {
+    if (!seen[numbers[i]]) {
+      seen[numbers[i]] = true;
+      index++;
+      numbers[index] = numbers[i];
+    }
+  }
+  numbers.length = index + 1;
+  return numbers;
+}
+console.log(removeDuplicates([0, 0, 1, 2, 4, 1, 5, 2, 4, 3, 7, 8, 4, 5, 9, 10, 11, 4, 1, 6, 7]));
+var arrayChange = function(nums, operations) {
+    const n = nums.length;
+    const pos = new Map();
+    for (let i = 0; i < n; i++) {
+        pos.set(nums[i], i);
+    }
+    for( const [x, y] of operations) {
+        const index = pos.get(x);
+        nums[index] = y;
+        console.log({x, y, pos})
+        pos.delete(x);
+        pos.set(y, index);
+    }
+    return nums
+};
+console.log(arrayChange([1,2,4,6], [[1,3],[4,7],[6,1]]))
+console.log(arrayChange([1,2], [[1,3],[2,1],[3,2]]))
